@@ -1,6 +1,6 @@
 package org.example;
 
-class Solution {
+public class Solution {
     public static String solution(String Input) {
         // Please write your code here.
 
@@ -12,7 +12,7 @@ class Solution {
             String translation;
 
             if(isVowel(c)){
-                translation = word + "way" + " ";
+                translation = word + "-" + "way" + " ";
                 result.append(translation);
 
             } else {
@@ -24,7 +24,7 @@ class Solution {
             // code block to be executed
         }
 
-        System.out.println(result.toString());
+        System.out.println(result);
         return result.toString().trim();
 
     }
