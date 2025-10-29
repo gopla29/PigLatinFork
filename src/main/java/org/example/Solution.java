@@ -1,4 +1,5 @@
 package org.example;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,38 +35,30 @@ public class Solution {
         StringBuilder translatedSentence = new StringBuilder();
 
         String[] parts = sentence.split("\\s");
-
         /*
         case1: start with vowel
         case2: start with consonants
         case3: start with any other symbol which is not an alphabet letter
         */
-        for (String word: parts){
-            if(Character.isAlphabetic(word.charAt(0))){
-            if(isVowel(word.charAt(0))){
-                translatedSentence.append(word).append("-").append("way").append(" ");
-            }
-            if(!isVowel(word.charAt(0))){
-                StringBuilder consonants = new StringBuilder();
-                String remainder = "";
+        for (String word : parts) {
+            char c = word.charAt(0);
 
-                //collecting all consonants
-                for (int i = 0; i < word.length(); i++) {
-                    if(!isVowel(word.charAt(i))){
-                        consonants.append(word.charAt(i));
-                    } else {
-                        remainder = word.substring(i);
-                        break;
-                    }
+            if (Character.isAlphabetic(c)) {
+
+                if (isVowel(c)) {
+                    translatedSentence.append(translateWordThatStartsWithVowel(word));
                 }
-                //combine all parts of translation altogether
-                translatedSentence.append(remainder).append("-").append(consonants).append("ay").append(" ");
 
-            }} else {
+                if (!isVowel(c)) {
+                    translatedSentence.append(translateWordThatStartsWithConsonant(word));
+                } else if (Character.isWhitespace(c)) {
+                    String s = translatedSentence.toString().trim() + word;
+                    translatedSentence.append(s);
+                }
+            } else {
                 translatedSentence.append(word).append(" ");
             }
         }
-
         return translatedSentence.toString();
     }
 
@@ -75,6 +68,28 @@ public class Solution {
         return letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u' || letter == 'y';
     }
 
+    public static StringBuilder translateWordThatStartsWithVowel(String word) {
+        StringBuilder translation = new StringBuilder();
+        return translation.append(word).append("-").append("way").append(" ");
+    }
+
+    public static StringBuilder translateWordThatStartsWithConsonant(String word) {
+        StringBuilder translation = new StringBuilder();
+        StringBuilder consonants = new StringBuilder();
+        String remainder = "";
+
+        //collecting all consonants
+        for (int i = 0; i < word.length(); i++) {
+            if (!isVowel(word.charAt(i))) {
+                consonants.append(word.charAt(i));
+            } else {
+                remainder = word.substring(i);
+                break;
+            }
+        }
+        //combine all parts of translation altogether
+        return translation.append(remainder).append("-").append(consonants).append("ay").append(" ");
+    }
 }
 
 
