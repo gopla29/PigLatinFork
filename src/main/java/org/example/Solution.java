@@ -4,6 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Solution {
+
     public static String solution(String input) {
         //STEP 1: splitting text to sentences
         String[] sentences = input.split("(?<=[.!?])\\s+");
@@ -34,29 +35,34 @@ public class Solution {
     public static String translateSentence(String sentence) {
         StringBuilder translatedSentence = new StringBuilder();
 
-        String[] parts = sentence.split("\\s");
+        String[] parts = sentence.split("\\s");//words
         /*
         case1: start with vowel
         case2: start with consonants
         case3: start with any other symbol which is not an alphabet letter
         */
         for (String word : parts) {
-            char c = word.charAt(0);
+            if (word != null && !word.isEmpty()) {
 
-            if (Character.isAlphabetic(c)) {
+                char c = word.charAt(0);
 
-                if (isVowel(c)) {
-                    translatedSentence.append(translateWordThatStartsWithVowel(word));
+                if (Character.isAlphabetic(c)) {
+
+                    if (isVowel(c)) {
+                        translatedSentence.append(translateWordThatStartsWithVowel(word));
+                    } else if (!isVowel(c)) {
+                        translatedSentence.append(translateWordThatStartsWithConsonant(word));
+                    } else if (Character.isWhitespace(c)) {
+                        String s = translatedSentence.toString().trim() + word;
+                        translatedSentence.append(s);
+                    }
+
+                } else {
+                    translatedSentence.append(word).append(" ");
                 }
-
-                if (!isVowel(c)) {
-                    translatedSentence.append(translateWordThatStartsWithConsonant(word));
-                } else if (Character.isWhitespace(c)) {
-                    String s = translatedSentence.toString().trim() + word;
-                    translatedSentence.append(s);
-                }
-            } else {
-                translatedSentence.append(word).append(" ");
+            }
+            if (word == null || word.isEmpty()) {
+            translatedSentence.append(" ");
             }
         }
         return translatedSentence.toString();
@@ -70,7 +76,7 @@ public class Solution {
 
     public static StringBuilder translateWordThatStartsWithVowel(String word) {
         StringBuilder translation = new StringBuilder();
-        return translation.append(word).append("-").append("way").append(" ");
+        return translation.append(word).append("-").append("way").append(" ");// word + "-way "
     }
 
     public static StringBuilder translateWordThatStartsWithConsonant(String word) {
