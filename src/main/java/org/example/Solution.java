@@ -7,6 +7,9 @@ public class Solution {
         StringBuilder result = new StringBuilder();
         StringBuilder buffer = new StringBuilder();
 
+        /** [Gosia's review comments]
+         * These are not all the punctuation marks that should be considered. See the new test cases for more examples.
+         * */
         for (char c : input.toCharArray()) {
             if (",.!?".indexOf(c) != -1) {
                 String translated = translateSentence(buffer.toString()).stripTrailing();
@@ -63,6 +66,9 @@ public class Solution {
         // Convert letter to lowercase to handle both upper and lower case
         letter = Character.toLowerCase(letter);
         return letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u' || letter == 'y';
+        /** [Gosia's review comments]
+         * This is a bit lengthy. Consider using a Set of vowels instead of a long if-else statement.
+         * */
     }
 
     public static StringBuilder translateWordThatStartsWithVowel(String word) {
